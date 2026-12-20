@@ -2,8 +2,9 @@ cff-version: 1.2.0
 title: "Conformal-Calibrated Risk Manifolds and Hierarchical Safety Filtering for Safe Operations of Low-Altitude Aerial Transportation Systems"
 message: "If you use this software or benchmark results in your research, please cite the accompanying manuscript."
 type: software
-version: "1.0.0"
-date-released: "2026-12-20"
+version: "1.1.0"
+date-released: "2026-12-21"
+# Permanent Zenodo DOI will be minted upon manuscript acceptance.
 authors:
   - family-names: "Dong"
     given-names: "Haiying"

@@ -59,8 +59,10 @@ This repository provides a reproducible 3D urban low-altitude aerial transportat
 │   ├── run_stage3_benchmark.py    # Main 5-seed benchmark (Table 5 / Figs. 3–4)
 │   ├── run_stage3_pareto.py       # alpha_cal / epsilon Pareto sweep (Fig. 3 / Table C.12)
 │   ├── run_stage3_sensitivity.py  # 3x3 sensitivity sweeps (Fig. 6)
-│   ├── run_stage3_ablation.py     # Leave-one-out ablations (Table C.14 / Fig. 7)
-│   └── run_stage3_runtime.py      # End-to-end wall-clock latency profiling (Table 7 / Fig. 8)
+│   ├── run_stage3_ablation.py     # Leave-one-out ablations (Table C.14 / Fig. 8)
+│   ├── run_stage3_generalization.py # Zero-shot mixed-equipage & cross-urban sweeps (Fig. 7 / Table C.15)
+│   ├── eval_predictor_metrics.py  # Held-out predictor ADE/FDE/RMSE vs. CV baseline (Sec. 6.1)
+│   └── run_stage3_runtime.py      # End-to-end & bimodal T_cert latency profiling (Table 7 / Fig. 9)
 ├── colab/
 │   ├── colab_pipeline.sh          # End-to-end Google Colab CLI runner
 │   └── run_all_remote.py          # Remote Stage 1–3 orchestration script
@@ -116,14 +118,17 @@ python experiments/run_stage1_train.py --full
 # Stage 2: Post-training Split-Conformal calibration (N_cal = 500)
 python experiments/run_stage2_conformal.py --full
 
-# Stage 3: Benchmark, Pareto sweep, sensitivity, ablation, and latency profiling
+# Stage 3: Benchmark, Pareto sweep, sensitivity, generalization, ablation, and latency profiling
 python experiments/run_stage3_benchmark.py --full
 python experiments/run_stage3_pareto.py --full
 python experiments/run_stage3_sensitivity.py --full
+python experiments/run_stage3_generalization.py --full
 python experiments/run_stage3_ablation.py --full
 python experiments/run_stage3_runtime.py --full
+python experiments/run_stage3_runtime.py --full --out-prefix table7_bimodal_cert
 
-# Statistical significance & Theorem 3 audit tables
+# Upstream predictor accuracy audit & statistical significance / Theorem 3 tables
+python experiments/eval_predictor_metrics.py --full
 python src/eval/generate_extra_tables.py
 ```
 
@@ -136,13 +141,17 @@ All archived outputs in `results/` correspond directly to the manuscript:
 | `results/tables/table4_conformal_ablation.{csv,json}` | Table C.13 & Fig. 2 |
 | `results/tables/table5_main_benchmark.{csv,json}` | Table 5 |
 | `results/tables/table_stat_significance.{csv,json}` | Table 6 |
-| `results/tables/table6_component_ablation.{csv,json}` | Table C.14 & Fig. 7 |
-| `results/tables/table7_runtime_breakdown.{csv,json}` | Table 7 & Fig. 8 |
+| `results/tables/table6_component_ablation.{csv,json}` | Table C.14 & Fig. 8 |
+| `results/tables/table7_runtime_breakdown.{csv,json}` | Table 7 & Fig. 9 |
+| `results/tables/table7_bimodal_cert.{csv,json}` | Table 7 Notes (bimodal $T_{\mathrm{cert}}$ breakdown) |
+| `results/tables/table_generalization.{csv,json}` | Table C.15 & Fig. 7 |
+| `results/tables/predictor_metrics.{csv,json}` | Section 6.1 (held-out $\phi^*$ ADE/FDE/RMSE) |
 | `results/tables/table_pareto_audit.csv` | Table C.12 & Fig. 3b |
 | `results/figures/fig2_pareto.{json,csv}` | Fig. 3 |
 | `results/figures/fig_scenario_breakdown.json` | Fig. 4 & Table C.11 |
 | `results/figures/fig3_case_studies.json` | Fig. 5 |
 | `results/figures/fig4_sensitivity.json` | Fig. 6 |
+| `results/figures/fig_generalization.json` | Fig. 7 |
 
 ---
 
@@ -152,7 +161,7 @@ All archived outputs in `results/` correspond directly to the manuscript:
 - **Random Seeds:** All multi-seed benchmarks and ablations use independent seeds `0–4` (`n_seeds: 5`, `n_splits: 5`).
 - **Pre-computed Artifacts:** The frozen Stage 1 predictor checkpoint (`results/checkpoints/phi_star.pt`), calibrated order-statistic quantiles (`results/checkpoints/conformal_quantiles.json`), summary tables (`results/tables/`), figure data (`results/figures/`), and raw per-seed JSON outputs (`results/raw/`) are archived directly in this repository.
 - **Reference Compute Environment:** Full experiments and latency profiling were executed on a single NVIDIA L4 GPU (PyTorch predictor inference) paired with an x86\_64 CPU (OSQP solver); Stage 1 training completed in `74.7 s` (`results/checkpoints/stage1_train_log.json`).
-- **Archival Release:** Tagged release `v1.0.0` corresponds to the submitted manuscript version. A permanent versioned Zenodo DOI will be minted and linked here upon manuscript acceptance.
+- **Archival Release:** Tagged release `v1.1.0` corresponds to the camera-ready pre-submission manuscript version (including zero-shot generalization, predictor accuracy audit, and bimodal $T_{\mathrm{cert}}$ profiling). A permanent versioned Zenodo DOI will be minted and linked here upon manuscript acceptance.
 
 ## Intended Use & Limitations
 
