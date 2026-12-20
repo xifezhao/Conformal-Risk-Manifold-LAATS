@@ -32,6 +32,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--full", action="store_true")
+    parser.add_argument("--out-prefix", type=str, default="table7_runtime_breakdown")
     args = parser.parse_args()
 
     smoke = args.smoke or (not args.full)
@@ -66,6 +67,7 @@ def main() -> None:
     rows: List[Dict[str, object]] = []
     for name, flags, n_ag in configs:
         t_pred, t_tube, t_qp, t_cert = [], [], [], []
+        c_states: List[str] = []
         ep_idx = 0
         while len(t_pred) < target_steps:
             rec = run_episode(cfg, flags, predictor, scenario_id=1, seed=950000 + n_ag * 100 + ep_idx, n_agents=n_ag)
@@ -73,6 +75,7 @@ def main() -> None:
             t_tube.extend(rec["t_tube_ms"])
             t_qp.extend(rec["t_qp_ms"])
             t_cert.extend(rec["t_cert_ms"])
+            c_states.extend(rec["cert_states"])
             ep_idx += 1
 
         a_pred = np.asarray(t_pred[:target_steps], dtype=np.float64)
@@ -80,6 +83,12 @@ def main() -> None:
         a_qp = np.asarray(t_qp[:target_steps], dtype=np.float64)
         a_cert = np.asarray(t_cert[:target_steps], dtype=np.float64)
         a_tot = a_pred + a_tube + a_qp + a_cert
+        s_arr = np.asarray(c_states[:target_steps])
+        is_mrm = (s_arr == "SAFETY_UNVERIFIED")
+        is_nom = ~is_mrm
+
+        nom_cert = a_cert[is_nom]
+        mrm_cert = a_cert[is_mrm]
 
         rows.append(
             {
@@ -89,6 +98,13 @@ def main() -> None:
                 "t_tube_p50_ms": float(np.median(a_tube)),
                 "t_qp_p50_ms": float(np.median(a_qp)),
                 "t_cert_p50_ms": float(np.median(a_cert)),
+                "t_cert_nom_mean_ms": float(np.mean(nom_cert)) if nom_cert.size else 0.0,
+                "t_cert_nom_std_ms": float(np.std(nom_cert)) if nom_cert.size else 0.0,
+                "t_cert_nom_p50_ms": float(np.median(nom_cert)) if nom_cert.size else 0.0,
+                "t_cert_mrm_mean_ms": float(np.mean(mrm_cert)) if mrm_cert.size else 0.0,
+                "t_cert_mrm_std_ms": float(np.std(mrm_cert)) if mrm_cert.size else 0.0,
+                "t_cert_mrm_p50_ms": float(np.median(mrm_cert)) if mrm_cert.size else 0.0,
+                "mrm_step_share_pct": float(100.0 * np.mean(is_mrm)),
                 "total_p50_ms": float(np.percentile(a_tot, 50)),
                 "total_p95_ms": float(np.percentile(a_tot, 95)),
                 "total_p99_ms": float(np.percentile(a_tot, 99)),
@@ -99,9 +115,9 @@ def main() -> None:
 
     out_table = ROOT / "results" / "tables"
     out_table.mkdir(parents=True, exist_ok=True)
-    save_json_checked({"smoke": smoke, "hardware": hw_info, "rows": rows}, out_table / "table7_runtime_breakdown.json")
-    pd.DataFrame(rows).to_csv(out_table / "table7_runtime_breakdown.csv", index=False)
-    print(f"[Stage 3e] Done in {time.perf_counter() - t0:.1f}s. Saved Table 7.")
+    save_json_checked({"smoke": smoke, "hardware": hw_info, "rows": rows}, out_table / f"{args.out_prefix}.json")
+    pd.DataFrame(rows).to_csv(out_table / f"{args.out_prefix}.csv", index=False)
+    print(f"[Stage 3e] Done in {time.perf_counter() - t0:.1f}s. Saved {args.out_prefix}.")
 
 
 if __name__ == "__main__":
