@@ -74,16 +74,21 @@ def run_episode(
     gust_peak_override: Optional[float] = None,
     occlusion_window: float = 1.0,
     record_trace: bool = False,
+    scenario_override: Optional[ScenarioInstance] = None,
+    gust_scale_override: Optional[float] = None,
 ) -> Dict[str, Any]:
     """Execute one closed-loop episode and return operational, safety, and timing metrics."""
-    sc: ScenarioInstance = build_scenario(
-        scenario_id=scenario_id,
-        cfg=cfg,
-        seed=seed,
-        n_agents=n_agents,
-        gust_peak_override=gust_peak_override,
-        occlusion_window=occlusion_window,
-    )
+    if scenario_override is not None:
+        sc = scenario_override
+    else:
+        sc = build_scenario(
+            scenario_id=scenario_id,
+            cfg=cfg,
+            seed=seed,
+            n_agents=n_agents,
+            gust_peak_override=gust_peak_override,
+            occlusion_window=occlusion_window,
+        )
     dt = float(cfg.sim["dt"])
     g = float(cfg.sim["g"])
     rk4_sub = int(cfg.sim["rk4_substeps"])
@@ -119,6 +124,7 @@ def run_episode(
     t_tube_list: List[float] = []
     t_qp_list: List[float] = []
     t_cert_list: List[float] = []
+    cert_state_list: List[str] = []
 
     trace: Dict[str, List[Any]] = {
         "t": [], "ego_pos": [], "intr_pos": [], "h_occ": [], "thrust_ratio": [], "cert": [],
@@ -129,7 +135,7 @@ def run_episode(
     goal_reached_time: Optional[float] = None
     prev_acc = ego.acc.copy()
 
-    gust_scale_ag = 0.35 if scenario_id != 3 else 0.75
+    gust_scale_ag = float(gust_scale_override) if gust_scale_override is not None else (0.35 if scenario_id != 3 else 0.75)
     steps_run = 0
 
     for step in range(n_steps):
@@ -213,6 +219,7 @@ def run_episode(
         t_tube_list.append(res.t_tube_ms)
         t_qp_list.append(res.t_qp_ms)
         t_cert_list.append(res.t_cert_ms)
+        cert_state_list.append(res.cert_state)
 
         if record_trace:
             trace["t"].append(round(t_k, 3))
@@ -267,6 +274,7 @@ def run_episode(
         "t_tube_ms": t_tube_list,
         "t_qp_ms": t_qp_list,
         "t_cert_ms": t_cert_list,
+        "cert_states": cert_state_list,
     }
     if record_trace:
         out["trace"] = trace
