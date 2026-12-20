@@ -1,0 +1,7 @@
+alpha_cal,q_val,mean_r0_p_m,downwash_viol_mean,downwash_viol_std,throughput_mean,throughput_std,false_ver_mean,false_ver_std,thm5_budget,audit_status
+0.01,2.82,0.308,5.14,1.1,196.0,35.3,0.0577,0.0341,0.03,Tight-alpha shift
+0.02,2.662,0.29,5.01,0.93,199.7,39.3,0.0486,0.0333,0.04,Tight-alpha shift
+0.05,2.505,0.273,4.51,0.65,203.6,30.6,0.0375,0.0233,0.07,Certified
+0.1,2.356,0.257,5.12,1.15,207.5,28.9,0.0332,0.0211,0.12,Certified
+0.15,2.278,0.249,5.12,1.54,199.7,25.9,0.0419,0.0273,0.17,Certified
+0.2,2.226,0.243,5.01,1.5,204.0,29.2,0.0498,0.0307,0.22,Certified

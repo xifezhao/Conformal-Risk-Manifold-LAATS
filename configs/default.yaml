@@ -1,0 +1,130 @@
+# Default configuration strictly aligned with main.tex Appendix C
+# (tab:veh_params, tab:hyperparams, tab:poly_scaling, and eq:wind_nom_model)
+
+simulation:
+  dt: 0.05                    # Control ZOH sampling period (20 Hz)
+  rk4_substeps: 4             # S = 4 substeps per control step (h_s = 0.0125 s)
+  g: 9.81                     # Gravitational acceleration (m/s^2)
+  rho0: 1.225                 # Sea-level reference air density (kg/m^3)
+  episode_duration: 10.0      # Seconds per test episode (200 ZOH steps)
+  fine_grid_factor: 10        # 10x refined ground-truth grid for continuous-time coverage audit
+  airspace_bounds:
+    xmin: -10.0
+    xmax: 130.0
+    ymin: -45.0
+    ymax: 45.0
+    zmin: 5.0
+    zmax: 80.0
+
+vehicles:
+  uav:
+    name: "Delivery UAV"
+    mass: 12.0                # kg
+    t_min: 20.0               # N
+    t_max: 260.0              # N (at rho0)
+    theta_max_deg: 30.0       # deg (0.5236 rad)
+    t_dot_max: 180.0          # N/s
+    omega_max: 2.5            # rad/s
+    v_xy_max: 18.0            # m/s
+    v_z_min: -4.0             # m/s
+    v_z_max: 5.0              # m/s
+    d1: [0.15, 0.15, 0.25]    # N*s/m
+    d2: [0.08, 0.08, 0.15]    # N*s^2/m^2
+    r_ego: 0.9                # m
+    d_xy: 4.0                 # m
+    d_z: 8.0                  # m
+  evtol:
+    name: "Passenger eVTOL"
+    mass: 1800.0              # kg
+    t_min: 4000.0             # N
+    t_max: 32000.0            # N (at rho0)
+    theta_max_deg: 25.0       # deg (0.4363 rad)
+    t_dot_max: 14000.0        # N/s
+    omega_max: 0.8            # rad/s
+    v_xy_max: 30.0            # m/s
+    v_z_min: -5.0             # m/s
+    v_z_max: 6.0              # m/s
+    d1: [12.0, 12.0, 20.0]    # N*s/m
+    d2: [1.20, 1.20, 2.50]    # N*s^2/m^2
+    r_ego: 6.0                # m
+    d_xy: 20.0                # m
+    d_z: 45.0                 # m
+
+wind:
+  z0: 5.0                     # m
+  z_ref: 50.0                 # m
+  gamma_w: 0.25               # urban terrain shear exponent
+  w_base_range: [3.0, 6.0]    # m/s
+  sigma_jet_range: [15.0, 30.0] # m
+  tau_w: 1.5                  # s (OU correlation time)
+  nominal_gust_max: 1.2       # m/s^2 (Scenarios 1, 2, 4)
+  ood_gust_max: 2.8           # m/s^2 (Scenario 3)
+  eps_w_est: 0.3              # m/s^2
+  eps_rho_est: 0.03           # kg/m^3
+  eps_track: 0.60             # m/s^2 allocation/tracking residual budget
+
+predictor:
+  horizon_steps: 20           # H_p = 20 (1.0 s)
+  history_steps: 10           # 0.5 s observation history
+  n_max_agents: 12            # max visible neighbors in tensor
+  n_ode_steps: 4              # N_ode = 4 Heun steps
+  n_resamp: 3                 # N_resamp = 3 topology resampling budget
+  k_rollouts: 16              # K = 16 (swept {8, 16, 32})
+  m_screen: 6                 # m = 6 critical screened aircraft
+  tau_look: 2.0               # s
+  r_screen: 3.0               # normalized far-field radius
+  hidden_dim: 96
+  num_heads: 4
+  num_layers: 2
+  n_modes: 6                  # |T| = 6 topology-conditioned interaction modes
+  w_ego: [1.0, 0.8, 0.5]      # weights for (p, v, a)
+  w_ag: [1.0, 0.8, 0.5]
+  lambda_top: 0.2
+  train_scenes: 2500
+  train_epochs: 40
+  batch_size: 64
+  lr: 0.001
+
+conformal:
+  n_cal: 500                  # N_cal = 500 independent calibration scenes
+  n_test_cov: 500             # held-out test scenes for Table 4 coverage audit
+  n_splits: 5                 # independent cal/test splits for Mean +- Std
+  n_seeds: 5                  # N_seeds = 5 test seeds
+  alpha_cal: 0.05             # default target miscoverage
+  alpha_sweep: [0.01, 0.02, 0.05, 0.10, 0.15, 0.20]
+  sigma_min: [0.10, 0.10, 0.10] # (m, m/s, m/s^2)
+  a_err_max: 4.0              # m/s^2
+  j_err_max: 6.0              # m/s^3
+
+safety:
+  m_sph: 26                   # Canonical octahedral 26-gon
+  m_tilt: 12                  # 12-gon tilt cone
+  tau_ref: 1.0                # s
+  alpha_min: 0.5              # s^-1
+  alpha_max: 4.0              # s^-1
+  alpha1_default: 2.8         # s^-1
+  alpha2_default: 3.6         # s^-1
+  v_intr_max: 15.0            # m/s
+  r_intr: 0.8                 # m
+  tau_react: 1.5              # s
+  l_zoh_uniform: 0.35         # s^-1 uniform ZOH Lipschitz constant
+  l_h_rk4: 0.25               # Lipschitz constant for RK4 discrete check
+  e_total_rk4: 0.01           # multi-substep RK4 numerical state error bound
+
+qp:
+  r_u: [1.0, 1.0, 1.0]        # R_u = I_3
+  eps_reg: 1.0e-5             # Tikhonov regularization
+  w_corr: 10.0                # Soft corridor weight
+  eps_lex: 1.0e-4             # Lexicographic tolerance
+  tau_eval: 1.0e-3            # Zero-violation actuator evaluation margin
+  tau_prim: 1.0e-6            # Primal KKT tolerance
+  tau_dual: 1.0e-6            # Dual KKT tolerance
+  s_crit: 120.0               # Level-2 max weighted slack (delta_h = 0.5*(dt/tau_ref)^2*s <= 0.15)
+  h_mrm: 40                   # H_mrm = 40 steps (2.0 s)
+
+experiments:
+  episodes_per_scenario: 10   # 10 eps x 5 seeds = 50 eps/scenario (200 eps/method across Scen 1-4)
+  densities: [10, 20, 30, 50]
+  gust_sweep: [0.5, 1.0, 1.5, 2.0, 2.5, 2.8]
+  occlusion_windows: [0.5, 1.0, 1.5, 2.0]
+  runtime_steps: 400          # steps per configuration for P50/P95/P99 profiling

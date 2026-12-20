@@ -1,0 +1,90 @@
+{
+  "smoke": false,
+  "hardware": {
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "cuda_available": true,
+    "gpu_name": "NVIDIA L4",
+    "qp_solver": "OSQP"
+  },
+  "rows": [
+    {
+      "config": "mode1_N10",
+      "n_agents": 10,
+      "t_pred_p50_ms": 7.608645499885824,
+      "t_tube_p50_ms": 0.6843940002454474,
+      "t_qp_p50_ms": 1.3631319998239633,
+      "t_cert_p50_ms": 7.60013200033427,
+      "total_p50_ms": 17.543654000064635,
+      "total_p95_ms": 25.616757899979344,
+      "total_p99_ms": 39.57008599978053,
+      "timeout_20hz_pct": 0.0,
+      "timeout_50hz_pct": 21.75
+    },
+    {
+      "config": "mode1_N20",
+      "n_agents": 20,
+      "t_pred_p50_ms": 7.691007999937938,
+      "t_tube_p50_ms": 0.6901695001033659,
+      "t_qp_p50_ms": 1.3603615000192804,
+      "t_cert_p50_ms": 0.649762999955783,
+      "total_p50_ms": 17.191478499853474,
+      "total_p95_ms": 32.64025335008682,
+      "total_p99_ms": 38.763802890402985,
+      "timeout_20hz_pct": 0.0,
+      "timeout_50hz_pct": 16.0
+    },
+    {
+      "config": "mode1_N30",
+      "n_agents": 30,
+      "t_pred_p50_ms": 7.730351499958488,
+      "t_tube_p50_ms": 0.6890449999445991,
+      "t_qp_p50_ms": 1.4146769999570097,
+      "t_cert_p50_ms": 0.625606499852438,
+      "total_p50_ms": 14.740015499910442,
+      "total_p95_ms": 26.324505449611024,
+      "total_p99_ms": 33.52080375994319,
+      "timeout_20hz_pct": 0.0,
+      "timeout_50hz_pct": 23.25
+    },
+    {
+      "config": "mode1_N50",
+      "n_agents": 50,
+      "t_pred_p50_ms": 7.8419094998025685,
+      "t_tube_p50_ms": 0.6950790000246343,
+      "t_qp_p50_ms": 1.4037189998816757,
+      "t_cert_p50_ms": 0.6281794996993995,
+      "total_p50_ms": 14.411596500167434,
+      "total_p95_ms": 26.387798950008797,
+      "total_p99_ms": 33.7462456300409,
+      "timeout_20hz_pct": 0.0,
+      "timeout_50hz_pct": 29.25
+    },
+    {
+      "config": "mode2_K16_N30",
+      "n_agents": 30,
+      "t_pred_p50_ms": 7.794388500087734,
+      "t_tube_p50_ms": 1.6056530000696512,
+      "t_qp_p50_ms": 8.078170999851864,
+      "t_cert_p50_ms": 7.683836499836616,
+      "total_p50_ms": 26.157892999890464,
+      "total_p95_ms": 47.56515915023544,
+      "total_p99_ms": 88.1479649000812,
+      "timeout_20hz_pct": 5.0,
+      "timeout_50hz_pct": 95.25
+    },
+    {
+      "config": "mode2_K32_N30",
+      "n_agents": 30,
+      "t_pred_p50_ms": 8.91092100005153,
+      "t_tube_p50_ms": 2.6630069996826933,
+      "t_qp_p50_ms": 15.16285500019876,
+      "t_cert_p50_ms": 7.684089999884236,
+      "total_p50_ms": 40.04969999982677,
+      "total_p95_ms": 69.30963220017928,
+      "total_p99_ms": 134.8718769798461,
+      "timeout_20hz_pct": 34.5,
+      "timeout_50hz_pct": 100.0
+    }
+  ]
+}

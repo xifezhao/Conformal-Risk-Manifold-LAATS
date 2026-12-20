@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+title: "Conformal-Calibrated Risk Manifolds and Hierarchical Safety Filtering for Safe Operations of Low-Altitude Aerial Transportation Systems"
+message: "If you use this software or benchmark results in your research, please cite the accompanying manuscript."
+type: software
+authors:
+  - family-names: "Dong"
+    given-names: "Haiying"
+    email: "hydong@mail.lzjtu.cn"
+    orcid: "https://orcid.org/0000-0002-3909-3246"
+    affiliation: "School of New Energy and Power Engineering / Institute of Integrated Automation, Lanzhou Jiaotong University"
+  - family-names: "Zhao"
+    given-names: "Xiaofei"
+    email: "xifizhao@gmail.com"
+    orcid: "https://orcid.org/0000-0003-0772-8240"
+    affiliation: "School of Information Engineering, Lanzhou Petrochemical University of Vocational Technology / School of Automatization and Electric Engineering, Lanzhou Jiaotong University"
+repository-code: "https://github.com/xifezhao/Conformal-Risk-Manifold-LAATS"
+license: MIT
+keywords:
+  - low-altitude aerial transportation
+  - urban air mobility
+  - conformal prediction
+  - control barrier functions
+  - hierarchical quadratic programming
+  - contingency management

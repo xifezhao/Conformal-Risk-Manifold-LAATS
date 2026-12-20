@@ -1,0 +1,11 @@
+{
+  "alpha": 0.02,
+  "q_val": 0.0,
+  "throughput_mean": 166.26958876846192,
+  "throughput_std": 40.397451103070665,
+  "risk_pct_mean": 4.07,
+  "risk_pct_std": 1.9119623427254002,
+  "false_ver_mean": 0.006999999999999999,
+  "false_ver_std": 0.006848357467305572,
+  "thm5_budget": 0.04
+}

@@ -1,0 +1,83 @@
+{
+  "smoke": false,
+  "rows": [
+    {
+      "variant": "full_mode1",
+      "collision_pct_mean": 20.0,
+      "collision_pct_std": 4.743416490252569,
+      "downwash_viol_pct_mean": 3.6356206171108,
+      "downwash_viol_pct_std": 0.6798875164704047,
+      "aero_viol_pct_mean": 0.5700000000000001,
+      "aero_viol_pct_std": 0.28379129655435176,
+      "throughput_ac_h_mean": 252.6526123690296,
+      "throughput_ac_h_std": 22.834701976925814,
+      "infeas_fallback_pct_mean": 55.15586729797847,
+      "infeas_fallback_pct_std": 2.870162283260613
+    },
+    {
+      "variant": "wo_drag",
+      "collision_pct_mean": 22.0,
+      "collision_pct_std": 5.787918451395113,
+      "downwash_viol_pct_mean": 4.477817161273318,
+      "downwash_viol_pct_std": 0.7295357527274564,
+      "aero_viol_pct_mean": 2.887721938183815,
+      "aero_viol_pct_std": 0.45685284922303654,
+      "throughput_ac_h_mean": 240.43205193933537,
+      "throughput_ac_h_std": 17.503783007481733,
+      "infeas_fallback_pct_mean": 60.77957257833062,
+      "infeas_fallback_pct_std": 1.353514887224332
+    },
+    {
+      "variant": "wo_pontryagin_wind",
+      "collision_pct_mean": 20.5,
+      "collision_pct_std": 7.314369419163897,
+      "downwash_viol_pct_mean": 4.4312051411824465,
+      "downwash_viol_pct_std": 0.8036851824607844,
+      "aero_viol_pct_mean": 11.290612108472333,
+      "aero_viol_pct_std": 0.5841868016658658,
+      "throughput_ac_h_mean": 318.4000816312713,
+      "throughput_ac_h_std": 57.14769864837917,
+      "infeas_fallback_pct_mean": 54.03942807755182,
+      "infeas_fallback_pct_std": 2.58265335021434
+    },
+    {
+      "variant": "wo_conformal_margin",
+      "collision_pct_mean": 18.5,
+      "collision_pct_std": 3.7416573867739413,
+      "downwash_viol_pct_mean": 6.173314067398119,
+      "downwash_viol_pct_std": 0.6994823778359499,
+      "aero_viol_pct_mean": 0.61,
+      "aero_viol_pct_std": 0.32048790928832244,
+      "throughput_ac_h_mean": 298.94273300677787,
+      "throughput_ac_h_std": 16.42744499750464,
+      "infeas_fallback_pct_mean": 48.40096640494988,
+      "infeas_fallback_pct_std": 1.83491447547324
+    },
+    {
+      "variant": "wo_occlusion_tube",
+      "collision_pct_mean": 26.5,
+      "collision_pct_std": 4.636809247747852,
+      "downwash_viol_pct_mean": 3.2299999999999995,
+      "downwash_viol_pct_std": 0.9136328584283732,
+      "aero_viol_pct_mean": 0.595,
+      "aero_viol_pct_std": 0.12160386507015311,
+      "throughput_ac_h_mean": 254.5524341916781,
+      "throughput_ac_h_std": 25.34438223923204,
+      "infeas_fallback_pct_mean": 52.296907216494844,
+      "infeas_fallback_pct_std": 4.2335570623784555
+    },
+    {
+      "variant": "wo_level2_mrm",
+      "collision_pct_mean": 37.5,
+      "collision_pct_std": 4.743416490252569,
+      "downwash_viol_pct_mean": 15.756874144095224,
+      "downwash_viol_pct_std": 1.5725727046293634,
+      "aero_viol_pct_mean": 0.4588835472457847,
+      "aero_viol_pct_std": 0.21201408196710075,
+      "throughput_ac_h_mean": 335.45011809935716,
+      "throughput_ac_h_std": 27.735545131979062,
+      "infeas_fallback_pct_mean": 46.017878832464916,
+      "infeas_fallback_pct_std": 2.0663672595049496
+    }
+  ]
+}

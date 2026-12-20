@@ -1,0 +1,153 @@
+{
+  "smoke": false,
+  "mode1": [
+    {
+      "alpha": 0.01,
+      "q_val": 2.820001801458523,
+      "throughput_mean": 195.96636579156456,
+      "throughput_std": 35.30151539353002,
+      "risk_pct_mean": 5.14,
+      "risk_pct_std": 1.0960839383915815,
+      "false_ver_mean": 0.057699999999999994,
+      "false_ver_std": 0.034119788979417795,
+      "thm5_budget": 0.03
+    },
+    {
+      "alpha": 0.02,
+      "q_val": 2.6617626461078485,
+      "throughput_mean": 199.69116000258674,
+      "throughput_std": 39.27443457551652,
+      "risk_pct_mean": 5.01,
+      "risk_pct_std": 0.9308061022576077,
+      "false_ver_mean": 0.0486,
+      "false_ver_std": 0.03330675607140389,
+      "thm5_budget": 0.04
+    },
+    {
+      "alpha": 0.05,
+      "q_val": 2.505112270855984,
+      "throughput_mean": 203.57954175284843,
+      "throughput_std": 30.645367284327286,
+      "risk_pct_mean": 4.510000000000001,
+      "risk_pct_std": 0.6476109943476869,
+      "false_ver_mean": 0.0375,
+      "false_ver_std": 0.0233173754955398,
+      "thm5_budget": 0.07
+    },
+    {
+      "alpha": 0.1,
+      "q_val": 2.356215271024182,
+      "throughput_mean": 207.49583142367297,
+      "throughput_std": 28.89912257062497,
+      "risk_pct_mean": 5.12,
+      "risk_pct_std": 1.1535163631262453,
+      "false_ver_mean": 0.03319999999999999,
+      "false_ver_std": 0.02110118480085893,
+      "thm5_budget": 0.12000000000000001
+    },
+    {
+      "alpha": 0.15,
+      "q_val": 2.2778770776663273,
+      "throughput_mean": 199.7266719257653,
+      "throughput_std": 25.881570139781637,
+      "risk_pct_mean": 5.12,
+      "risk_pct_std": 1.5412981541544777,
+      "false_ver_mean": 0.04190000000000001,
+      "false_ver_std": 0.02734300641846101,
+      "thm5_budget": 0.16999999999999998
+    },
+    {
+      "alpha": 0.2,
+      "q_val": 2.2261958705847653,
+      "throughput_mean": 203.95086677123078,
+      "throughput_std": 29.15357389431988,
+      "risk_pct_mean": 5.01,
+      "risk_pct_std": 1.5014659503298768,
+      "false_ver_mean": 0.0498,
+      "false_ver_std": 0.030678331114974294,
+      "thm5_budget": 0.22
+    }
+  ],
+  "mode2": [
+    {
+      "alpha": 0.01,
+      "q_val": 0.0,
+      "throughput_mean": 171.3010627207761,
+      "throughput_std": 37.65073046929929,
+      "risk_pct_mean": 3.85,
+      "risk_pct_std": 1.8349386910739007,
+      "false_ver_mean": 0.009999999999999998,
+      "false_ver_std": 0.009418067742376883,
+      "thm5_budget": 0.03
+    },
+    {
+      "alpha": 0.02,
+      "q_val": 0.0,
+      "throughput_mean": 166.26958876846192,
+      "throughput_std": 40.397451103070665,
+      "risk_pct_mean": 4.07,
+      "risk_pct_std": 1.9119623427254002,
+      "false_ver_mean": 0.006999999999999999,
+      "false_ver_std": 0.006848357467305572,
+      "thm5_budget": 0.04
+    },
+    {
+      "alpha": 0.05,
+      "q_val": 0.0,
+      "throughput_mean": 174.996643141559,
+      "throughput_std": 37.948030946292235,
+      "risk_pct_mean": 4.17,
+      "risk_pct_std": 1.8538068939347485,
+      "false_ver_mean": 0.005399999999999999,
+      "false_ver_std": 0.00832706430862642,
+      "thm5_budget": 0.07
+    },
+    {
+      "alpha": 0.1,
+      "q_val": 0.0,
+      "throughput_mean": 165.0245485806414,
+      "throughput_std": 30.40738057509264,
+      "risk_pct_mean": 4.16,
+      "risk_pct_std": 1.8502432272541898,
+      "false_ver_mean": 0.0085,
+      "false_ver_std": 0.012790621564255587,
+      "thm5_budget": 0.12000000000000001
+    },
+    {
+      "alpha": 0.15,
+      "q_val": 0.0,
+      "throughput_mean": 162.9828219864088,
+      "throughput_std": 39.92133177462613,
+      "risk_pct_mean": 3.9300000000000006,
+      "risk_pct_std": 2.081489851044199,
+      "false_ver_mean": 0.0035000000000000005,
+      "false_ver_std": 0.006752777206453653,
+      "thm5_budget": 0.16999999999999998
+    },
+    {
+      "alpha": 0.2,
+      "q_val": 0.0,
+      "throughput_mean": 164.37869811378434,
+      "throughput_std": 42.63781499206588,
+      "risk_pct_mean": 4.0200000000000005,
+      "risk_pct_std": 1.820054944225586,
+      "false_ver_mean": 0.01,
+      "false_ver_std": 0.013375350462698166,
+      "thm5_budget": 0.22
+    }
+  ],
+  "references": {
+    "worst_case_reach": {
+      "throughput_mean": 172.58796450633832,
+      "risk_pct_mean": 2.36
+    },
+    "nominal_hocbf": {
+      "throughput_mean": 458.4087565694762,
+      "risk_pct_mean": 10.06988942638431
+    },
+    "unfiltered": {
+      "throughput_mean": 399.1663946592826,
+      "risk_pct_mean": 19.37636983824216
+    }
+  }
+}

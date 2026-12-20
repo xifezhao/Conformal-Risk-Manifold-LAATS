@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# macOS / IDE metadata
+.DS_Store
+._*
+.vscode/
+.idea/
+
+# Archives & temporary logs
+results.tar.gz
+*.log
+*.tmp
+
+# iCloud Drive duplicate conflict files
+* 2.json
+* 2.csv
+* 2.pt

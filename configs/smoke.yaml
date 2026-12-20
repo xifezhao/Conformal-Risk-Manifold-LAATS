@@ -1,0 +1,25 @@
+# Fast smoke-test configuration for local end-to-end verification
+# Inherits all physical constants from default.yaml; only reduces sample/episode counts.
+
+simulation:
+  episode_duration: 3.0       # 60 ZOH steps
+
+predictor:
+  train_scenes: 80
+  train_epochs: 3
+  batch_size: 16
+  k_rollouts: 8
+
+conformal:
+  n_cal: 60
+  n_test_cov: 40
+  n_splits: 2
+  n_seeds: 2
+  alpha_sweep: [0.02, 0.05, 0.15]
+
+experiments:
+  episodes_per_scenario: 2
+  densities: [10, 20]
+  gust_sweep: [0.5, 1.5, 2.5]
+  occlusion_windows: [0.5, 1.5]
+  runtime_steps: 30

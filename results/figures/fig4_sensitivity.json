@@ -1,0 +1,329 @@
+{
+  "smoke": false,
+  "density": {
+    "mode1": [
+      {
+        "x": 10.0,
+        "throughput_mean": 135.76947985407338,
+        "throughput_std": 25.478703606822208,
+        "e_int_mean": 64.8590892022787,
+        "e_int_std": 4.856593097370612,
+        "deg_pct_mean": 12.0,
+        "deg_pct_std": 2.1272047386182646,
+        "mrm_pct_mean": 48.35,
+        "mrm_pct_std": 7.512655988397179
+      },
+      {
+        "x": 20.0,
+        "throughput_mean": 171.0863104776334,
+        "throughput_std": 141.13623475954623,
+        "e_int_mean": 68.89488486849399,
+        "e_int_std": 8.324584179317995,
+        "deg_pct_mean": 12.0,
+        "deg_pct_std": 2.018662923818635,
+        "mrm_pct_mean": 54.75,
+        "mrm_pct_std": 17.3197863728165
+      },
+      {
+        "x": 30.0,
+        "throughput_mean": 129.4905207761022,
+        "throughput_std": 75.1517536927085,
+        "e_int_mean": 64.22399056288816,
+        "e_int_std": 7.264726612135642,
+        "deg_pct_mean": 12.6,
+        "deg_pct_std": 1.3379088160259651,
+        "mrm_pct_mean": 45.1,
+        "mrm_pct_std": 14.509996554100212
+      },
+      {
+        "x": 50.0,
+        "throughput_mean": 127.33008099889268,
+        "throughput_std": 115.92998439028463,
+        "e_int_mean": 62.492436645439774,
+        "e_int_std": 7.432608516059044,
+        "deg_pct_mean": 11.65,
+        "deg_pct_std": 1.3285330255586423,
+        "mrm_pct_mean": 45.1,
+        "mrm_pct_std": 15.395291487984238
+      }
+    ],
+    "mode2": [
+      {
+        "x": 10.0,
+        "throughput_mean": 132.97559632370977,
+        "throughput_std": 40.62496166843899,
+        "e_int_mean": 52.92269433110958,
+        "e_int_std": 10.327710071098409,
+        "deg_pct_mean": 0.9,
+        "deg_pct_std": 1.8000000000000003,
+        "mrm_pct_mean": 91.55,
+        "mrm_pct_std": 11.598922363737072
+      },
+      {
+        "x": 20.0,
+        "throughput_mean": 244.19119740794622,
+        "throughput_std": 87.9376845793032,
+        "e_int_mean": 54.293321536846555,
+        "e_int_std": 11.81329153184824,
+        "deg_pct_mean": 0.7,
+        "deg_pct_std": 1.4,
+        "mrm_pct_mean": 91.85,
+        "mrm_pct_std": 11.265655773189593
+      },
+      {
+        "x": 30.0,
+        "throughput_mean": 232.54792673037332,
+        "throughput_std": 126.65200987366337,
+        "e_int_mean": 55.501822034538826,
+        "e_int_std": 11.05255999406219,
+        "deg_pct_mean": 0.65,
+        "deg_pct_std": 1.3,
+        "mrm_pct_mean": 92.55,
+        "mrm_pct_std": 11.160645142642965
+      },
+      {
+        "x": 50.0,
+        "throughput_mean": 207.39277185909063,
+        "throughput_std": 134.45863771789075,
+        "e_int_mean": 54.72658408147432,
+        "e_int_std": 11.28574561271444,
+        "deg_pct_mean": 1.25,
+        "deg_pct_std": 1.5811388300841898,
+        "mrm_pct_mean": 92.45,
+        "mrm_pct_std": 11.010676636792127
+      }
+    ]
+  },
+  "gust": {
+    "mode1": [
+      {
+        "x": 0.5,
+        "throughput_mean": 383.72624060005717,
+        "throughput_std": 99.26339559390716,
+        "e_int_mean": 50.86803394747757,
+        "e_int_std": 8.790551980955337,
+        "deg_pct_mean": 11.832122905027934,
+        "deg_pct_std": 2.2686272112339383,
+        "mrm_pct_mean": 30.16173184357542,
+        "mrm_pct_std": 16.654323770879593
+      },
+      {
+        "x": 1.0,
+        "throughput_mean": 394.1799522798191,
+        "throughput_std": 53.71218683255645,
+        "e_int_mean": 50.052463467341106,
+        "e_int_std": 7.002401169958907,
+        "deg_pct_mean": 13.353768844221104,
+        "deg_pct_std": 4.789892680647859,
+        "mrm_pct_mean": 28.05603015075377,
+        "mrm_pct_std": 12.148530929389354
+      },
+      {
+        "x": 1.5,
+        "throughput_mean": 397.62270825828557,
+        "throughput_std": 98.95090916443434,
+        "e_int_mean": 53.691374219900716,
+        "e_int_std": 8.118214792968361,
+        "deg_pct_mean": 13.7,
+        "deg_pct_std": 4.741835087811469,
+        "mrm_pct_mean": 31.95,
+        "mrm_pct_std": 17.02674366988591
+      },
+      {
+        "x": 2.0,
+        "throughput_mean": 375.5704806329735,
+        "throughput_std": 120.9074537693523,
+        "e_int_mean": 57.447393860521764,
+        "e_int_std": 11.055039849753348,
+        "deg_pct_mean": 12.495833333333334,
+        "deg_pct_std": 4.678415270627912,
+        "mrm_pct_mean": 37.94375,
+        "mrm_pct_std": 19.360240345873805
+      },
+      {
+        "x": 2.5,
+        "throughput_mean": 354.09538371283736,
+        "throughput_std": 120.25063508843076,
+        "e_int_mean": 58.682462721220574,
+        "e_int_std": 11.422996675147635,
+        "deg_pct_mean": 12.35,
+        "deg_pct_std": 3.5092734290733176,
+        "mrm_pct_mean": 41.8,
+        "mrm_pct_std": 19.32834705814235
+      },
+      {
+        "x": 2.8,
+        "throughput_mean": 351.3119684228007,
+        "throughput_std": 101.35491243770106,
+        "e_int_mean": 57.225876007109626,
+        "e_int_std": 12.065376080870543,
+        "deg_pct_mean": 13.071621621621622,
+        "deg_pct_std": 5.736698337539114,
+        "mrm_pct_mean": 41.58648648648649,
+        "mrm_pct_std": 19.265381378248893
+      }
+    ],
+    "mode2": [
+      {
+        "x": 0.5,
+        "throughput_mean": 239.95510329561552,
+        "throughput_std": 47.78856985335985,
+        "e_int_mean": 55.52061253244102,
+        "e_int_std": 6.164840283300682,
+        "deg_pct_mean": 7.35,
+        "deg_pct_std": 4.7502631506054485,
+        "mrm_pct_mean": 88.55,
+        "mrm_pct_std": 9.301075206662938
+      },
+      {
+        "x": 1.0,
+        "throughput_mean": 267.2812050507438,
+        "throughput_std": 85.76140995400527,
+        "e_int_mean": 55.770821985398456,
+        "e_int_std": 7.424906377647721,
+        "deg_pct_mean": 8.881868131868131,
+        "deg_pct_std": 5.8367720929603895,
+        "mrm_pct_mean": 85.1076923076923,
+        "mrm_pct_std": 13.31548571263225
+      },
+      {
+        "x": 1.5,
+        "throughput_mean": 260.5101011922071,
+        "throughput_std": 90.62411995540936,
+        "e_int_mean": 55.375525669545844,
+        "e_int_std": 5.892313072116093,
+        "deg_pct_mean": 8.456756756756757,
+        "deg_pct_std": 5.418191971190122,
+        "mrm_pct_mean": 84.06351351351351,
+        "mrm_pct_std": 14.790813462843156
+      },
+      {
+        "x": 2.0,
+        "throughput_mean": 212.52140599802624,
+        "throughput_std": 28.040881079531076,
+        "e_int_mean": 58.98135981561127,
+        "e_int_std": 2.2410070158213444,
+        "deg_pct_mean": 7.55,
+        "deg_pct_std": 4.859012245302536,
+        "mrm_pct_mean": 88.6,
+        "mrm_pct_std": 5.853631351562891
+      },
+      {
+        "x": 2.5,
+        "throughput_mean": 203.40900630512235,
+        "throughput_std": 26.03742518859678,
+        "e_int_mean": 56.35772920302346,
+        "e_int_std": 3.894565651077598,
+        "deg_pct_mean": 7.45,
+        "deg_pct_std": 5.055689863905815,
+        "mrm_pct_mean": 85.7,
+        "mrm_pct_std": 4.739198244429114
+      },
+      {
+        "x": 2.8,
+        "throughput_mean": 225.9943113597613,
+        "throughput_std": 51.22363489870937,
+        "e_int_mean": 55.50009198116811,
+        "e_int_std": 4.340515517224959,
+        "deg_pct_mean": 8.65,
+        "deg_pct_std": 3.6728735344413916,
+        "mrm_pct_mean": 83.1,
+        "mrm_pct_std": 1.8207141456033125
+      }
+    ]
+  },
+  "occlusion_w": {
+    "mode1": [
+      {
+        "x": 0.5,
+        "throughput_mean": 96.27361304087634,
+        "throughput_std": 58.761088635240846,
+        "e_int_mean": 63.928193449874676,
+        "e_int_std": 7.124124036786742,
+        "deg_pct_mean": 10.45,
+        "deg_pct_std": 4.339930875025546,
+        "mrm_pct_mean": 63.4,
+        "mrm_pct_std": 7.2759879054324985
+      },
+      {
+        "x": 1.0,
+        "throughput_mean": 117.89190967669781,
+        "throughput_std": 44.44911192477158,
+        "e_int_mean": 63.0138228146654,
+        "e_int_std": 8.113199617960653,
+        "deg_pct_mean": 8.05,
+        "deg_pct_std": 2.2438805672316877,
+        "mrm_pct_mean": 64.75,
+        "mrm_pct_std": 7.867655305108378
+      },
+      {
+        "x": 1.5,
+        "throughput_mean": 136.69497489554092,
+        "throughput_std": 49.22239288572739,
+        "e_int_mean": 60.70758756570594,
+        "e_int_std": 10.16941094739459,
+        "deg_pct_mean": 7.65,
+        "deg_pct_std": 1.9467922333931786,
+        "mrm_pct_mean": 65.3,
+        "mrm_pct_std": 7.972452571197898
+      },
+      {
+        "x": 2.0,
+        "throughput_mean": 114.55956672236866,
+        "throughput_std": 72.06565843716942,
+        "e_int_mean": 58.36044883217331,
+        "e_int_std": 9.677215880504873,
+        "deg_pct_mean": 7.6,
+        "deg_pct_std": 1.9595917942265424,
+        "mrm_pct_mean": 62.7,
+        "mrm_pct_std": 6.669707639769527
+      }
+    ],
+    "mode2": [
+      {
+        "x": 0.5,
+        "throughput_mean": 197.03586137587104,
+        "throughput_std": 74.81787568809861,
+        "e_int_mean": 45.79057224187118,
+        "e_int_std": 1.7433268468475445,
+        "deg_pct_mean": 22.05,
+        "deg_pct_std": 2.3151673805580453,
+        "mrm_pct_mean": 76.15,
+        "mrm_pct_std": 2.8442925306655784
+      },
+      {
+        "x": 1.0,
+        "throughput_mean": 200.29798938776057,
+        "throughput_std": 79.05721422036424,
+        "e_int_mean": 44.93370064273714,
+        "e_int_std": 3.324131538242646,
+        "deg_pct_mean": 21.75,
+        "deg_pct_std": 1.3228756555322954,
+        "mrm_pct_mean": 76.05,
+        "mrm_pct_std": 2.221485989152306
+      },
+      {
+        "x": 1.5,
+        "throughput_mean": 213.97865907744685,
+        "throughput_std": 84.19316042989527,
+        "e_int_mean": 43.44765049924198,
+        "e_int_std": 1.8707435645629968,
+        "deg_pct_mean": 22.35,
+        "deg_pct_std": 1.8614510468986287,
+        "mrm_pct_mean": 71.2,
+        "mrm_pct_std": 4.876986774638619
+      },
+      {
+        "x": 2.0,
+        "throughput_mean": 189.9032064357381,
+        "throughput_std": 111.92002493454974,
+        "e_int_mean": 44.73516315002246,
+        "e_int_std": 2.5683803420253755,
+        "deg_pct_mean": 22.75,
+        "deg_pct_std": 2.006240264773888,
+        "mrm_pct_mean": 73.75,
+        "mrm_pct_std": 4.992494366546646
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "x": 20.0,
+  "throughput_mean": 244.19119740794622,
+  "throughput_std": 87.9376845793032,
+  "e_int_mean": 54.293321536846555,
+  "e_int_std": 11.81329153184824,
+  "deg_pct_mean": 0.7,
+  "deg_pct_std": 1.4,
+  "mrm_pct_mean": 91.85,
+  "mrm_pct_std": 11.265655773189593
+}
